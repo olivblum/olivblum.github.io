@@ -65,9 +65,6 @@
       padding: 0;
       background: #e7e5df;
     }
-    .thumb img.force-landscape {
-      image-orientation: none;
-    }
     .thumb::after {
       position: absolute;
       inset: 0;
@@ -151,7 +148,7 @@
         {% for photo in site.data.photos %}
         {% if photo.image and photo.image != "" %}
         <article class="thumb" tabindex="0">
-          <img class="lozad{% if photo.orientation == 'landscape' %} force-landscape{% endif %}" data-src="{{ photo.image | relative_url }}" alt="{{ photo.alt | default: 'Fotografie von Oliv Blum' | escape }}">
+          <img class="lozad" data-src="{{ photo.image | relative_url }}" alt="{{ photo.alt | default: 'Fotografie von Oliv Blum' | escape }}">
           <div class="photo-meta-overlay">
             {% if photo.camera and photo.camera != "" %}
             <p class="photo-meta-camera">{{ photo.camera | escape }}</p>
