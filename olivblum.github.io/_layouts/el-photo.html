@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>{{ page.title }} | {{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/normalize.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/skeleton.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/lightgallery.css' | relative_url }}">
+  <style>
+    :body { }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #f7f6f2;
+      color: #151515;
+      font-family: "DM Sans", sans-serif;
+    }
+    h1, h2, h3 { font-family: "Cormorant Garamond", serif; }
+    .section.header {
+      min-height: 32vh;
+      padding: 3.5rem 0 2.5rem;
+      background: #151515;
+      color: #f7f6f2;
+    }
+    .brand {
+      margin: 0 0 7rem;
+      font-family: "DM Sans", sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .section-heading {
+      margin: 0;
+      font-size: clamp(4.8rem, 10vw, 9rem);
+      font-weight: 300;
+      line-height: .9;
+    }
+    .section-description {
+      margin: 1.5rem 0 0;
+      color: rgba(247,246,242,.65);
+      letter-spacing: .06em;
+    }
+    .section.main { padding: 3.5rem 0 7rem; }
+    .container { max-width: 1120px; }
+    #gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3rem 1.5rem;
+    }
+    #gallery .column { width: 100%; margin: 0; float: none; }
+    .thumb { margin: 0; cursor: zoom-in; }
+    .thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+      padding: 0;
+      background: #e7e5df;
+    }
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 1.5rem 0;
+      border-top: 1px solid #ddd9d1;
+      color: #77736c;
+      font-size: 1.2rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .site-footer a { color: inherit; text-decoration: none; }
+    @media (max-width: 550px) {
+      .section.header { min-height: 28vh; padding: 2.5rem 0 2rem; }
+      .brand { margin-bottom: 5rem; }
+      #gallery { grid-template-columns: 1fr; gap: 1.5rem; }
+      .container { width: calc(100% - 3rem); }
+      .section.main { padding-top: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  {{ content }}
+  <main class="section main">
+    <div class="container">
+      <div id="gallery">
+        {% for photo in site.data.photos %}
+        {% if photo.image and photo.image != "" %}
+        <article class="thumb">
+          <img class="lozad" data-src="{{ photo.image | relative_url }}" alt="{{ photo.alt | default: 'Fotografie von Oliv Blum' | escape }}">
+        </article>
+        {% endif %}
+        {% endfor %}
+      </div>
+      <footer class="site-footer">
+        <span>Oliv Blum</span>
+        <a href="#top">Zurück nach oben ↑</a>
+      </footer>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/lozad"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="{{ '/assets/lightgallery.js' | relative_url }}"></script>
+  <script>
+    const observer = lozad('.lozad', {
+      load: function(el) {
+        el.src = el.getAttribute('data-src');
+        el.onload = function() { el.classList.add('fade'); };
+      }
+    });
+    observer.observe();
+    $('#gallery').lightGallery({
+      selector: '.lozad',
+      speed: 200,
+      mode: 'lg-fade',
+      download: false
+    });
+  </script>
+</body>
+</html>

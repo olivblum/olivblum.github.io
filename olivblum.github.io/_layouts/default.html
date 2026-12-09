@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: site.title }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/normalize.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/skeleton.css' | relative_url }}">
+  <style>
+    body { background: #f7f6f2; color: #151515; font-family: "Helvetica Neue", Arial, sans-serif; }
+  </style>
+</head>
+<body>
+  {{ content }}
+</body>
+</html>
