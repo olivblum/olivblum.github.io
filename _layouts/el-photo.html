@@ -52,13 +52,65 @@
       gap: 3rem 1.5rem;
     }
     #gallery .column { width: 100%; margin: 0; float: none; }
-    .thumb { margin: 0; cursor: zoom-in; }
+    .thumb {
+      position: relative;
+      overflow: hidden;
+      margin: 0;
+      cursor: zoom-in;
+    }
     .thumb img {
       width: 100%;
       height: auto;
       display: block;
       padding: 0;
       background: #e7e5df;
+    }
+    .thumb::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(35deg, rgba(12, 12, 11, .92) 0%, rgba(12, 12, 11, .58) 24%, transparent 62%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+    .photo-meta-overlay {
+      position: absolute;
+      z-index: 1;
+      left: 1.8rem;
+      bottom: 1.6rem;
+      color: #f3eddf;
+      opacity: 0;
+      transform: translateY(.4rem);
+      pointer-events: none;
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .photo-meta-camera {
+      margin: 0 0 .45rem;
+      font-family: "DM Sans", sans-serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .photo-meta-details {
+      margin: 0;
+      color: #ded3bd;
+      font-size: 1.1rem;
+      letter-spacing: .08em;
+    }
+    .thumb:hover::after,
+    .thumb:focus-visible::after {
+      opacity: 1;
+    }
+    .thumb:hover .photo-meta-overlay,
+    .thumb:focus-visible .photo-meta-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .thumb:focus-visible {
+      outline: 2px solid #c8b99a;
+      outline-offset: 4px;
     }
     .site-footer {
       display: flex;
@@ -77,6 +129,14 @@
       #gallery { grid-template-columns: 1fr; gap: 1.5rem; }
       .container { width: calc(100% - 3rem); }
       .section.main { padding-top: 2rem; }
+      .thumb::after,
+      .photo-meta-overlay { display: none; }
+    }
+    @media (hover: none) {
+      .thumb::after,
+      .photo-meta-overlay {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -87,8 +147,30 @@
       <div id="gallery">
         {% for photo in site.data.photos %}
         {% if photo.image and photo.image != "" %}
-        <article class="thumb">
+        <article class="thumb" tabindex="0">
           <img class="lozad" data-src="{{ photo.image | relative_url }}" alt="{{ photo.alt | default: 'Fotografie von Oliv Blum' | escape }}">
+          <div class="photo-meta-overlay">
+            {% if photo.camera and photo.camera != "" %}
+            <p class="photo-meta-camera">{{ photo.camera | escape }}</p>
+            {% endif %}
+            {% assign has_photo_details = false %}
+            {% if photo.exposure and photo.exposure != "" %}
+              {% assign has_photo_details = true %}
+            {% endif %}
+            {% if photo.lens and photo.lens != "" %}
+              {% assign has_photo_details = true %}
+            {% endif %}
+            {% if photo.aperture and photo.aperture != "" %}
+              {% assign has_photo_details = true %}
+            {% endif %}
+            {% if has_photo_details %}
+            <p class="photo-meta-details">
+              {% if photo.exposure and photo.exposure != "" %}{{ photo.exposure | escape }}{% endif %}
+              {% if photo.lens and photo.lens != "" %}{% if photo.exposure and photo.exposure != "" %} · {% endif %}{{ photo.lens | escape }}{% endif %}
+              {% if photo.aperture and photo.aperture != "" %}{% if photo.exposure and photo.exposure != "" or photo.lens and photo.lens != "" %} · {% endif %}f/{{ photo.aperture | escape }}{% endif %}
+            </p>
+            {% endif %}
+          </div>
         </article>
         {% endif %}
         {% endfor %}
