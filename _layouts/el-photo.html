@@ -53,10 +53,12 @@
     }
     #gallery .column { width: 100%; margin: 0; float: none; }
     .thumb {
-      position: relative;
-      overflow: hidden;
       margin: 0;
       cursor: zoom-in;
+    }
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
     }
     .thumb img {
       width: 100%;
@@ -65,7 +67,7 @@
       padding: 0;
       background: #e7e5df;
     }
-    .thumb::after {
+    .photo-frame::after {
       position: absolute;
       inset: 0;
       content: "";
@@ -99,8 +101,8 @@
       font-size: 1.1rem;
       letter-spacing: .08em;
     }
-    .thumb:hover::after,
-    .thumb:focus-visible::after {
+    .thumb:hover .photo-frame::after,
+    .thumb:focus-visible .photo-frame::after {
       opacity: 1;
     }
     .thumb:hover .photo-meta-overlay,
@@ -129,11 +131,11 @@
       #gallery { grid-template-columns: 1fr; gap: 1.5rem; }
       .container { width: calc(100% - 3rem); }
       .section.main { padding-top: 2rem; }
-      .thumb::after,
+      .photo-frame::after,
       .photo-meta-overlay { display: none; }
     }
     @media (hover: none) {
-      .thumb::after,
+      .photo-frame::after,
       .photo-meta-overlay {
         display: none;
       }
@@ -148,8 +150,9 @@
         {% for photo in site.data.photos %}
         {% if photo.image and photo.image != "" %}
         <article class="thumb" tabindex="0">
-          <img class="lozad" data-src="{{ photo.image | relative_url }}" alt="{{ photo.alt | default: 'Fotografie von Oliv Blum' | escape }}">
-          <div class="photo-meta-overlay">
+          <div class="photo-frame">
+            <img class="lozad" data-src="{{ photo.image | relative_url }}" alt="{{ photo.alt | default: 'Fotografie von Oliv Blum' | escape }}">
+            <div class="photo-meta-overlay">
             {% if photo.camera and photo.camera != "" %}
             <p class="photo-meta-camera">{{ photo.camera | escape }}</p>
             {% endif %}
@@ -170,6 +173,7 @@
               {% if photo.aperture and photo.aperture != "" %}{% if photo.exposure and photo.exposure != "" or photo.lens and photo.lens != "" %} · {% endif %}f/{{ photo.aperture | escape }}{% endif %}
             </p>
             {% endif %}
+            </div>
           </div>
         </article>
         {% endif %}
